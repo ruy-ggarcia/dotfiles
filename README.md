@@ -10,7 +10,7 @@ Implemented in the current codebase:
 
 - **Platforms:** macOS and Linux
 - **Shells:** Bash and Zsh
-- **Terminal emulators:** Kitty and Alacritty
+- **Terminal emulators:** Kitty, Alacritty and Ghostty
 - **Built-in themes:** Catppuccin Macchiato and Kanagawa Dragon
 - **Configured release targets:**
   - `aarch64-apple-darwin`
@@ -35,9 +35,9 @@ When you run `dotfiles`, it:
 4. walks you through shell, terminal, font, font-size, and theme selection
 5. renders managed files into `~/.config/dotfiles/rendered/`
 6. appends a guarded `source` line to `~/.zshrc` and/or `~/.bashrc`
-7. symlinks generated terminal config into Kitty and/or Alacritty's standard config path
+7. symlinks generated terminal config into Kitty, Alacritty and/or Ghostty's standard config path
 
-If Kitty or Alacritty already have regular config files, `dotfiles` backs them up to timestamped `*.bak` files before replacing them with symlinks.
+If Kitty, Alacritty or Ghostty already have regular config files, `dotfiles` backs them up to timestamped `*.bak` files before replacing them with symlinks.
 
 ## Requirements
 
@@ -106,6 +106,7 @@ Generated output lives under:
 - `~/.config/dotfiles/rendered/prompt.bash`
 - `~/.config/dotfiles/rendered/kitty.conf`
 - `~/.config/dotfiles/rendered/alacritty.toml`
+- `~/.config/dotfiles/rendered/ghostty.config`
 
 Integration points:
 
@@ -113,6 +114,9 @@ Integration points:
 - `~/.bashrc` — appends a guarded source line; does not replace the file
 - `~/.config/kitty/kitty.conf` — symlink to generated config
 - `~/.config/alacritty/alacritty.toml` — symlink to generated config
+- `~/.config/ghostty/config` — symlink to generated config
+
+> On macOS, Ghostty also reads `~/Library/Application Support/com.mitchellh.ghostty/config` after `~/.config/ghostty/config`. Any setting in that file overrides the generated one; remove it there to let the selected theme and font apply.
 
 ## Themes
 

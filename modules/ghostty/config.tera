@@ -3,6 +3,9 @@
 font-family = "{{ font_family }}"
 font-size = {{ font_size }}
 
+macos-titlebar-style = tabs
+gtk-titlebar-style = tabs
+
 foreground = {{ text }}
 background = {{ base }}
 cursor-color = {{ cursor }}

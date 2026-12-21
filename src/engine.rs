@@ -294,6 +294,8 @@ mod tests {
         let rendered = crate::template::render(crate::assets::GHOSTTY_TEMPLATE, &vars).unwrap();
         assert!(rendered.contains("font-family = \"JetBrainsMono Nerd Font\""));
         assert!(rendered.contains("font-size = 12"));
+        assert!(rendered.contains("macos-titlebar-style = tabs"));
+        assert!(rendered.contains("gtk-titlebar-style = tabs"));
         assert!(rendered.contains("background = #24273a"));
         assert!(rendered.contains("palette = 15=#a5adcb"));
         assert!(!rendered.contains("{{"));

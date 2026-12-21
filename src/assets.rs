@@ -2,6 +2,7 @@ pub const ZSH_TEMPLATE: &str = include_str!("../modules/zsh/home/prompt.zsh.tera
 pub const BASH_TEMPLATE: &str = include_str!("../modules/bash/home/prompt.bash.tera");
 pub const KITTY_TEMPLATE: &str = include_str!("../modules/kitty/kitty.conf.tera");
 pub const ALACRITTY_TEMPLATE: &str = include_str!("../modules/alacritty/alacritty.toml.tera");
+pub const GHOSTTY_TEMPLATE: &str = include_str!("../modules/ghostty/config.tera");
 
 pub const CATPPUCCIN_MACCHIATO: &str = include_str!("../themes/catppuccin_macchiato.toml");
 pub const KANAGAWA_DRAGON: &str = include_str!("../themes/kanagawa_dragon.toml");

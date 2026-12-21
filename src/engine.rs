@@ -65,14 +65,24 @@ pub fn execute_plan(plan: &Plan, output_dir: &Path) {
     }
 
     for terminal_emulator in &plan.terminal_emulators {
-        let (template_str, config_name, config_subdir) = match terminal_emulator {
-            TerminalEmulator::Kitty => {
-                (crate::assets::KITTY_TEMPLATE, "kitty.conf", ".config/kitty")
-            }
+        let (template_str, rendered_name, config_subdir, config_name) = match terminal_emulator {
+            TerminalEmulator::Kitty => (
+                crate::assets::KITTY_TEMPLATE,
+                "kitty.conf",
+                ".config/kitty",
+                "kitty.conf",
+            ),
             TerminalEmulator::Alacritty => (
                 crate::assets::ALACRITTY_TEMPLATE,
                 "alacritty.toml",
                 ".config/alacritty",
+                "alacritty.toml",
+            ),
+            TerminalEmulator::Ghostty => (
+                crate::assets::GHOSTTY_TEMPLATE,
+                "ghostty.config",
+                ".config/ghostty",
+                "config",
             ),
         };
 
@@ -87,12 +97,12 @@ pub fn execute_plan(plan: &Plan, output_dir: &Path) {
         let rendered = match template::render(template_str, &vars) {
             Ok(s) => s,
             Err(e) => {
-                eprintln!("Render error for {config_name}: {e}");
+                eprintln!("Render error for {rendered_name}: {e}");
                 continue;
             }
         };
 
-        let out_file = output_dir.join(config_name);
+        let out_file = output_dir.join(rendered_name);
         if let Err(e) = std::fs::write(&out_file, &rendered) {
             eprintln!("Write error {}: {e}", out_file.display());
             continue;
@@ -269,5 +279,23 @@ mod tests {
         let rendered = crate::template::render(crate::assets::ALACRITTY_TEMPLATE, &vars).unwrap();
         assert!(rendered.contains("family = \"JetBrainsMono Nerd Font\""));
         assert!(rendered.contains("background = \"#24273a\""));
+    }
+
+    #[test]
+    fn test_ghostty_template_renders_with_theme_vars() {
+        let theme = make_theme("Test");
+        let mut vars = HashMap::new();
+        vars.insert("font_family", "JetBrainsMono Nerd Font");
+        vars.insert("font_size", "12");
+        for (key, value) in &theme.colors {
+            vars.insert(key.as_str(), value.as_str());
+        }
+
+        let rendered = crate::template::render(crate::assets::GHOSTTY_TEMPLATE, &vars).unwrap();
+        assert!(rendered.contains("font-family = \"JetBrainsMono Nerd Font\""));
+        assert!(rendered.contains("font-size = 12"));
+        assert!(rendered.contains("background = #24273a"));
+        assert!(rendered.contains("palette = 15=#a5adcb"));
+        assert!(!rendered.contains("{{"));
     }
 }

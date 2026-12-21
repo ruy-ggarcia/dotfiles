@@ -4,6 +4,14 @@ Summary of key architecture decisions made for the Dotfiles project.
 
 ## Decisions
 
+### D16: Ghostty Config Path — XDG `config` on Every Platform
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** Ghostty reads `~/.config/ghostty/` on macOS and Linux. On macOS it then reads `~/Library/Application Support/com.mitchellh.ghostty/`, whose values override the XDG file. Recent releases also accept `config.ghostty` besides the historic `config` filename.
+- **Decision:** Symlink the rendered file to `~/.config/ghostty/config` on both platforms, backing up any regular file there as for Kitty and Alacritty. The rendered file is `~/.config/dotfiles/rendered/ghostty.config`. The macOS Application Support file is left untouched.
+- **Rationale:** One destination for both platforms, consistent with the other terminal emulators, and `config` works with every Ghostty release. Leaving Application Support alone keeps the tool's footprint to the files it owns. Trade-off: on macOS, any key also set in the Application Support file wins over the generated value.
+
 ### D15: Installer Integration Testing — Non-Interactive `--help` Path
 
 - **Date:** 2026-04-03

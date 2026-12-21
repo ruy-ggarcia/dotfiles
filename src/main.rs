@@ -64,6 +64,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             TerminalEmulator::Alacritty,
             Path::new("/Applications/Alacritty.app/Contents/MacOS/alacritty"),
         ),
+        (
+            TerminalEmulator::Ghostty,
+            Path::new("/usr/local/bin/ghostty"),
+        ),
+        (TerminalEmulator::Ghostty, Path::new("/usr/bin/ghostty")),
+        (
+            TerminalEmulator::Ghostty,
+            Path::new("/Applications/Ghostty.app/Contents/MacOS/ghostty"),
+        ),
     ];
     let detected_terminal_emulators = scan_terminal_emulators(&terminal_emulator_entries);
 

@@ -57,6 +57,7 @@ The selected theme is reflected in the terminal emulator, not just the shell pro
 **Scope:**
 - Kitty configuration and theme integration
 - Alacritty configuration and theme integration
+- Ghostty configuration and theme integration
 
 ---
 

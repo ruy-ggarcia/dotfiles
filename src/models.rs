@@ -10,6 +10,7 @@ pub enum Shell {
 pub enum TerminalEmulator {
     Kitty,
     Alacritty,
+    Ghostty,
 }
 
 #[derive(Debug, PartialEq, Clone)]
